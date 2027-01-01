@@ -1,0 +1,22 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        run: make CFLAGS="-Wall -Wextra -Werror -O2"
+      - name: Test binary search
+        run: |
+          echo 14 | ./build/binary_search | grep "index: 5"
+          echo 7 | ./build/binary_search | grep "not found"
+      - name: Lint scripts
+        run: shellcheck scripts/*.sh

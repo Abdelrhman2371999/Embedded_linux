@@ -1,7 +1,5 @@
 /**
  * Binary Search Implementation in C
- * Author: [Your Name/Team Name]
- * Date: [Date]
  * Description: Efficient algorithm for searching sorted arrays
  */
 
@@ -40,7 +38,7 @@ int binary_search(int arr[], int size, int target) {
 /**
  * Main function to demonstrate binary search
  */
-int main() {
+int main(void) {
     int arr[] = {2, 4, 6, 8, 10, 14, 16, 20};
     int size = sizeof(arr) / sizeof(arr[0]);
     int target;

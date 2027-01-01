@@ -11,8 +11,8 @@ BLUE='\033[0;34m'
 NC='\033[0m' # No Color
 
 # Get system information
-HOSTNAME=$(hostname)
-USER=$(whoami)
+HOST_NAME=$(hostname)
+USER_NAME=$(whoami)
 KERNEL=$(uname -r)
 ARCH=$(uname -m)
 TIME=$(date '+%Y-%m-%d %H:%M:%S')
@@ -22,19 +22,21 @@ echo -e "${GREEN}========================================${NC}"
 echo -e "${BLUE}   Welcome to Embedded Linux!${NC}"
 echo -e "${GREEN}========================================${NC}"
 echo -e "You are in: ${YELLOW}Xpand Environment${NC}"
-echo -e ""
+echo
 echo -e "${BLUE}System Information:${NC}"
-echo -e "  Hostname: ${GREEN}$HOSTNAME${NC}"
-echo -e "  User: ${GREEN}$USER${NC}"
+echo -e "  Hostname: ${GREEN}$HOST_NAME${NC}"
+echo -e "  User: ${GREEN}$USER_NAME${NC}"
 echo -e "  Kernel: ${GREEN}$KERNEL${NC}"
 echo -e "  Architecture: ${GREEN}$ARCH${NC}"
 echo -e "  Current Time: ${GREEN}$TIME${NC}"
 echo -e "${GREEN}========================================${NC}"
 
-# Optional: Check for important directories
+# Check that the main virtual filesystems are present
 echo -e "\n${BLUE}Checking important directories:${NC}"
-[ -d "/sys" ] && echo -e "  /sys: ${GREEN}Exists${NC}" || echo -e "  /sys: ${RED}Missing${NC}"
-[ -d "/proc" ] && echo -e "  /proc: ${GREEN}Exists${NC}" || echo -e "  /proc: ${RED}Missing${NC}"
-[ -d "/dev" ] && echo -e "  /dev: ${GREEN}Exists${NC}" || echo -e "  /dev: ${RED}Missing${NC}"
-
-exit 0
+for dir in /sys /proc /dev; do
+    if [ -d "$dir" ]; then
+        echo -e "  $dir: ${GREEN}Exists${NC}"
+    else
+        echo -e "  $dir: ${RED}Missing${NC}"
+    fi
+done

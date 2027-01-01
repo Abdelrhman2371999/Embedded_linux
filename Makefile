@@ -1,22 +1,17 @@
-CC = gcc
-CFLAGS = -Wall -Wextra -O2
-TARGETS = binary_search capslock_control capslock_toggle
+CC      ?= gcc
+CFLAGS  ?= -Wall -Wextra -O2
+BUILD   := build
+TARGETS := $(BUILD)/binary_search $(BUILD)/capslock_control
 
 all: $(TARGETS)
 
-binary_search: binary_search.c
+$(BUILD)/%: src/%.c | $(BUILD)
 	$(CC) $(CFLAGS) -o $@ $<
 
-capslock_control: capslock_control.c
-	$(CC) $(CFLAGS) -o $@ $<
-
-capslock_toggle: capslock_toggle.c
-	$(CC) $(CFLAGS) -o $@ $<
+$(BUILD):
+	mkdir -p $@
 
 clean:
-	rm -f $(TARGETS)
+	rm -rf $(BUILD)
 
-install_scripts:
-	chmod +x *.sh
-
-.PHONY: all clean install_scripts
+.PHONY: all clean
